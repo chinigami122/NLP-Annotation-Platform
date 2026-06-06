@@ -5,7 +5,7 @@ target/
 !**/src/test/**/target/
 
 ### Keep planning docs tracked ###
-!plans/
+plans/
 
 ### OS junk ###
 .DS_Store
