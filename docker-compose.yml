@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:10.11
+    container_name: nlp_mariadb
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      # Docker can actually create the DB for you automatically on startup!
+      MARIADB_DATABASE: nlp_annotation_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    # This ensures the server defaults to utf8mb4 for all future tables
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  mariadb_data:
